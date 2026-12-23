@@ -1,31 +1,46 @@
 # Click Clarity AI for Claude
 
-Connect Claude to your **ClickClarity** workspace with OAuth. Claude runs the conversation on Anthropic’s side; ClickClarity only supplies **read-only** analytics tools for the integrations you already connected (Meta Ads, Google Ads, GA4, Shopify, HubSpot, Change Intelligence, and related skills).
+Analyze your **ClickClarity** workspace in Claude. The plugin connects to the Meta Ads, Google Ads, GA4, Shopify and Change Intelligence data already linked to your workspace. It cannot edit your ad, analytics or store accounts.
 
-## What you get
+## What's included
 
-- Remote MCP at `https://clickclarity.ai/api/plugin/mcp`
-- Sign-in with your ClickClarity account and pick a workspace
-- Live account metrics and diagnostics without giving Claude write access to ad platforms
-- Optional analysis skills under `skills/` that tell Claude which MCP skill id to load first
+- One remote MCP server: `https://clickclarity.ai/api/plugin/mcp`
+- Nine analysis skills, with their full instructions in [`skills/`](./skills/)
 
-## How to connect
+The plugin has no hooks, scripts, local servers or package installs. It does not ask for API keys and does not install other plugins.
 
-1. Install this plugin (or add the MCP connector URL above in Claude settings).
-2. Complete the OAuth consent screen and choose a workspace.
-3. Ask about campaigns, creatives, traffic, or store performance for that workspace.
+| Skill | Use it for |
+|---|---|
+| `ad-account-changes` | What changed in Meta or Google Ads, and what followed |
+| `competitor-ad-research` | Competitor ads in public ad libraries |
+| `cross-platform-analysis` | Comparing ads, site traffic and store results |
+| `ga4-analysis` | Site traffic, channels and attribution gaps |
+| `ga4-cross-platform-investigation` | Why a GA4 metric moved |
+| `landing-page-cro` | Landing page conversion reviews |
+| `marketing-audit` | Wasted spend and account health |
+| `meta-ads-diagnostic` | Meta creative, hook rate, fatigue and targeting |
+| `shopify-commerce-analysis` | Store revenue, orders and products |
 
-If a platform is not connected in ClickClarity, Claude will say so and continue with available sources.
+## Connect
 
-## Privacy
+You need a ClickClarity account with a workspace that has finished setup.
 
-ClickClarity does not store your Claude chat prompts or replies. Tool calls retrieve data from your workspace; see [Privacy Policy](https://clickclarity.ai/privacy) for retention of operational logs and execution traces.
+1. Install the plugin and connect the `clickclarity` server when Claude asks.
+2. Sign in to ClickClarity, review the consent screen and choose a workspace.
+3. Ask a question, such as "Which campaigns drove the most conversions last week?"
+
+If a platform is not connected in ClickClarity, Claude works with the ones that are.
+
+## Data and privacy
+
+- **Where data goes:** the plugin connects Claude only to `clickclarity.ai`. When Claude uses a tool, it sends ClickClarity the tool name and inputs, such as dates, campaign IDs, or a URL or brand you asked about. ClickClarity gets the results from your connected platforms or the public page requested.
+- **Sign-in:** OAuth. The plugin files contain no credentials.
+- **Logs:** ClickClarity keeps limited request logs for up to 7 days and technical traces of tool calls, including returned records, for up to 30 days.
+- **Workspace memory:** the server also has memory tools. Claude may save business context you state, such as a target CPA or reporting preference, to your ClickClarity workspace without asking each time. A saved item includes the fact and a short quote of your words for audit, and it can be used in later sessions for that workspace. You can tell Claude not to save anything, or ask it to forget an item.
+- **Your chats:** ClickClarity does not receive your full Claude conversation, only what is sent in tool calls.
+
+You can disconnect at any time in Claude. See the [Privacy Policy](https://clickclarity.ai/privacy) and [Terms](https://clickclarity.ai/terms).
 
 ## Support
 
-- Product: [https://clickclarity.ai](https://clickclarity.ai)
-- Email: support@clickclarity.ai
-
-## Developer notes
-
-Feature toggle `ai_assistant_plugins` must be enabled on the ClickClarity deployment. OAuth client id for Claude is `claude` (PKCE, no client secret). Dev MCP URL: `https://dev.clickclarity.ai/api/plugin/mcp`.
+[clickclarity.ai](https://clickclarity.ai) or support@clickclarity.ai

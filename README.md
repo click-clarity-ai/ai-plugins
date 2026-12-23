@@ -19,8 +19,14 @@ Runtime OAuth and tools are hosted by ClickClarity (`https://clickclarity.ai/api
 4. Privacy: https://clickclarity.ai/privacy
 
 ```bash
-claude plugin validate ./click-clarity-ai
+claude plugin validate ./click-clarity-ai --profile directory --strict
 ```
+
+Before each release:
+
+- Raise `version` in `click-clarity-ai/.claude-plugin/plugin.json`.
+- Keep every skill self-contained. Directory policy does not allow a skill to load its instructions from a server, so do not point skills at a tool that returns playbooks.
+- List only integrations whose tools the connector exposes, and keep the README's data section in line with what the server stores.
 
 ## ChatGPT plugin directory submission
 
