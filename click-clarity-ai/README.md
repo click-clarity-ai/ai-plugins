@@ -1,25 +1,26 @@
 # Click Clarity AI for Claude
 
-Analyze your **ClickClarity** workspace in Claude. The plugin connects to the Meta Ads, Google Ads, GA4, Shopify and Change Intelligence data already linked to your workspace. It cannot edit your ad, analytics or store accounts.
+Analyze your **ClickClarity** workspace in Claude. The plugin connects to the Meta Ads, Google Ads, Amazon Ads, GA4, Shopify and Change Intelligence data already linked to your workspace. It cannot edit your ad, analytics or store accounts.
 
 ## What's included
 
 - One remote MCP server: `https://clickclarity.ai/api/plugin/mcp`
-- Nine analysis skills, with their full instructions in [`skills/`](./skills/)
+- Ten analysis skills, with their full instructions in [`skills/`](./skills/)
 
 The plugin has no hooks, scripts, local servers or package installs. It does not ask for API keys and does not install other plugins.
 
-| Skill | Use it for |
-|---|---|
-| `ad-account-changes` | What changed in Meta or Google Ads, and what followed |
-| `competitor-ad-research` | Competitor ads in public ad libraries |
-| `cross-platform-analysis` | Comparing ads, site traffic and store results |
-| `ga4-analysis` | Site traffic, channels and attribution gaps |
-| `ga4-cross-platform-investigation` | Why a GA4 metric moved |
-| `landing-page-cro` | Landing page conversion reviews |
-| `marketing-audit` | Wasted spend and account health |
-| `meta-ads-diagnostic` | Meta creative, hook rate, fatigue and targeting |
-| `shopify-commerce-analysis` | Store revenue, orders and products |
+| Skill                              | Use it for                                                        |
+| ---------------------------------- | ----------------------------------------------------------------- |
+| `ad-account-changes`               | What changed in Meta, Google Ads or Amazon Ads, and what followed |
+| `amazon-ads-performance`           | Amazon Ads spend, sales, ACOS, ROAS and campaigns                 |
+| `competitor-ad-research`           | Competitor ads in public ad libraries                             |
+| `cross-platform-analysis`          | Comparing ads, site traffic and store results                     |
+| `ga4-analysis`                     | Site traffic, channels and attribution gaps                       |
+| `ga4-cross-platform-investigation` | Why a GA4 metric moved                                            |
+| `landing-page-cro`                 | Landing page conversion reviews                                   |
+| `marketing-audit`                  | Wasted spend and account health                                   |
+| `meta-ads-diagnostic`              | Meta creative, hook rate, fatigue and targeting                   |
+| `shopify-commerce-analysis`        | Store revenue, orders and products                                |
 
 ## Connect
 

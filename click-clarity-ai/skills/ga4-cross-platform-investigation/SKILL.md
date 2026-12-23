@@ -14,7 +14,7 @@ Make at least two different data calls before concluding:
 1. `ga4_run_report` by `date`, with the exact metric and its underlying volumes.
 2. A second `ga4_run_report` by channel, page, device or country, or the relevant ad platform tool.
 
-To say a paid platform was involved, you need GA4 evidence plus `gads_get_campaign_performance` for Google Ads or `analyze_meta_ads_live_performance` / `ads_get_ad_entities` for Meta Ads. Never say a platform was checked if its tool did not run.
+To say a paid platform was involved, you need GA4 evidence plus `gads_get_campaign_performance` for Google Ads, `analyze_meta_ads_live_performance` / `ads_get_ad_entities` for Meta Ads, or `amazon_ads_get_campaign_performance` for Amazon Ads. Never say a platform was checked if its tool did not run.
 
 ## Reasoning rules
 

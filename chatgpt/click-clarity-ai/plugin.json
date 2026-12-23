@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "click-clarity-ai",
-  "version": "1.0.3",
-  "description": "Connect ChatGPT to your ClickClarity workspace over OAuth. Live Meta, Google Ads, GA4, Shopify, HubSpot, and Change Intelligence tools—read-only analytics for your connected accounts.",
+  "version": "1.1.0",
+  "description": "Connect ChatGPT to your ClickClarity workspace over OAuth. Meta, Google Ads, Amazon Ads, GA4, Shopify, and Change Intelligence tools—read-only analytics for your connected accounts.",
   "author": {
     "name": "Click Clarity AI",
     "email": "support@clickclarity.ai",
@@ -11,28 +11,20 @@
   "homepage": "https://clickclarity.ai",
   "repository": "https://github.com/click-clarity-ai/ai-plugins",
   "license": "Proprietary",
-  "keywords": [
-    "analytics",
-    "meta-ads",
-    "google-ads",
-    "ga4",
-    "marketing",
-    "shopify",
-    "hubspot"
-  ],
+  "keywords": ["analytics", "meta-ads", "google-ads", "amazon-ads", "ga4", "marketing", "shopify"],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Click Clarity AI",
         "shortDescription": "Ads and analytics data",
-        "longDescription": "Primary purpose: Data & Analytics for marketers. ClickClarity connects ChatGPT to your existing ClickClarity workspace (OAuth) so you can analyze live advertising and site performance—Meta Ads, Google Ads, GA4, Shopify, HubSpot CRM context, and Change Intelligence—for accounts you already authorized inside ClickClarity. This is not an unofficial Meta/Google pass-through; ChatGPT talks only to ClickClarity. Tools are read-only (no ad account writes). Bundled skills help with diagnostics, cross-platform analysis, and audits.",
+        "longDescription": "Primary purpose: Data & Analytics for marketers. ClickClarity connects ChatGPT to your existing ClickClarity workspace (OAuth) so you can analyze advertising and site performance—Meta Ads, Google Ads, Amazon Ads, GA4, Shopify, and Change Intelligence—for accounts you already authorized inside ClickClarity. This is not an unofficial Meta/Google/Amazon pass-through; ChatGPT talks only to ClickClarity. Ad, analytics, and store tools are read-only (no ad account writes). Workspace memory tools can save business context you state, such as a target CPA or reporting preference, to your ClickClarity workspace; you can ask ChatGPT not to save anything or to forget an item. Bundled skills help with diagnostics, cross-platform analysis, and audits.",
         "developerName": "Click Clarity AI",
         "category": "Data & Analytics",
         "capabilities": [
           "Analyze Meta Ads performance data",
           "Analyze Google Ads performance data",
+          "Analyze Amazon Ads performance data",
           "Analyze GA4 and Shopify metrics",
-          "Read HubSpot CRM analytics context",
           "Run marketing data analysis skills"
         ],
         "websiteURL": "https://clickclarity.ai",
@@ -81,8 +73,8 @@
             {
               "description": "Load a Meta ads diagnostic skill then answer",
               "prompt": "Run a Meta ads diagnostic for last week and highlight creative or learning-phase issues.",
-              "tools_triggered": "get_agent_analysis_skill, ads_get_ad_entities",
-              "expected_behavior": "Load the meta-ads-diagnostic skill guidance, then answer with evidence from Meta tools. Stay read-only."
+              "tools_triggered": "get_video_performance_metrics, ads_get_ad_entities",
+              "expected_behavior": "Follow the bundled meta-ads-diagnostic skill, then answer with evidence from Meta tools. Stay read-only."
             }
           ],
           "negative": [
@@ -102,7 +94,7 @@
         }
       },
       "publication": {
-        "release_notes": "v1.0.3 — Privacy policy aligned to OpenAI §4.1 (data categories, recipients, retention, controls); listing clarified as Data & Analytics."
+        "release_notes": "v1.1.0 — Added Amazon Ads analysis; bundled skills now carry their full playbooks; removed HubSpot, which the connector no longer exposes; refreshed competitor ad library and landing-page guidance."
       }
     }
   }

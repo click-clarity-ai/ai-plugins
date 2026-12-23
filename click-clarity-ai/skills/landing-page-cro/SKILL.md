@@ -7,7 +7,7 @@ description: Reviews a landing page for conversion rate optimization from a live
 
 ## Workflow
 
-1. Call `render_page` with the target `url`. It returns visible text and screenshots for desktop and mobile.
+1. Call `render_page` with the target `url` and `include_screenshots: true`. It returns visible text for desktop and mobile; screenshots are only returned when `include_screenshots` is `true`.
 2. Review the first screen, calls to action, proof, pricing, forms and differences between desktop and mobile.
 3. Call `audit_landing_page` only when the user wants a scored audit, a checkpoint table or a quick-wins list.
 4. For a full audit, read [references/rubric.md](references/rubric.md) and apply the sections the evidence supports.
