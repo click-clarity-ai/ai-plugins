@@ -1,6 +1,6 @@
 ---
 name: marketing-audit
-description: Audits connected Google Ads, Meta Ads, GA4, organic social and Shopify data for wasted spend, weak performers and quick optimization opportunities. Use for account health checks, wasted-spend audits or broad performance reviews.
+description: Audits connected Google Ads, Meta Ads, Amazon Ads, GA4, organic social and Shopify data for wasted spend, weak performers and quick optimization opportunities. Use for account health checks, wasted-spend audits or broad performance reviews.
 ---
 
 # Marketing audit
@@ -9,20 +9,22 @@ Review connected platforms over one date range, find waste and weak performers, 
 
 ## Tools
 
-| Question | Tool |
-|---|---|
-| Google Display and Video placement waste | `gads_get_wasted_placement_spend` |
-| Google campaign and PMax performance | `gads_get_campaign_performance`, `gads_get_pmax_performance` |
-| PMax channel mix | `gads_get_pmax_channel_breakdown` |
-| Google impression share | `gads_get_impression_share` |
-| Google account changes | `gads_get_change_history` with `gads_get_data_segment_changes` |
-| Meta performance ranking | `analyze_meta_ads_live_performance` |
-| Meta performance for exact dates or breakdowns | `ads_get_ad_entities` |
-| Meta trends | `ads_insights_time_series` |
-| Meta video, auction and learning checks | `get_video_performance_metrics`, `get_auction_diagnostics`, `get_learning_phase_status` |
-| Site traffic | `ga4_run_report`, `ga4_rank_meta_ads_creative_site_traffic` |
-| Organic Facebook and Instagram | `analyze_meta_page_live_performance` |
-| Store revenue | `shopify_get_order_summary`, `shopify_get_daily_metrics` |
+| Question                                       | Tool                                                                                    |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Google Display and Video placement waste       | `gads_get_wasted_placement_spend`                                                       |
+| Google campaign and PMax performance           | `gads_get_campaign_performance`, `gads_get_pmax_performance`                            |
+| PMax channel mix                               | `gads_get_pmax_channel_breakdown`                                                       |
+| Google impression share                        | `gads_get_impression_share`                                                             |
+| Google account changes                         | `gads_get_change_history` with `gads_get_data_segment_changes`                          |
+| Amazon Ads spend, sales, ROAS and ACOS         | `amazon_ads_get_campaign_performance`, `amazon_ads_list_campaigns`                      |
+| Amazon Ads account changes                     | `amazon_ads_get_history`                                                                |
+| Meta performance ranking                       | `analyze_meta_ads_live_performance`                                                     |
+| Meta performance for exact dates or breakdowns | `ads_get_ad_entities`                                                                   |
+| Meta trends                                    | `ads_insights_time_series`                                                              |
+| Meta video, auction and learning checks        | `get_video_performance_metrics`, `get_auction_diagnostics`, `get_learning_phase_status` |
+| Site traffic                                   | `ga4_run_report`, `ga4_rank_meta_ads_creative_site_traffic`                             |
+| Organic Facebook and Instagram                 | `analyze_meta_page_live_performance`                                                    |
+| Store revenue                                  | `shopify_get_order_summary`, `shopify_get_daily_metrics`                                |
 
 ## Workflow
 
@@ -37,10 +39,12 @@ Cover the platforms that are connected and in scope.
    - Review `fullPullScan.roasOutliers` across all returned rows, not just the top few.
    - Compare copied ads with their originals using `fullPullScan.copyOriginalPairs`.
    - If `fullPullScan.followUpRequired` is set, check the audience mix with `ads_get_ad_entities` and `breakdowns: ["user_segment_key"]` before calling an ad a winner.
-3. **GA4**
+3. **Amazon Ads**, when connected
+   - Rank campaigns by `cost` and compare ROAS and ACOS. If `source` is `pending`, say metrics are still syncing.
+4. **GA4**
    - Review sessions by channel group and source/medium. A high Unassigned or `(not set)` share is a tracking warning.
-4. **Organic social and Shopify,** when connected and relevant.
-5. **Combine.** Align dates, quantify waste and separate correlation from cause.
+5. **Organic social and Shopify,** when connected and relevant.
+6. **Combine.** Align dates, quantify waste and separate correlation from cause.
 
 For low performers, check whether the trend is improving, stable or worsening with `ads_insights_time_series` before suggesting a pause. For creative fatigue, use the `meta-ads-diagnostic` skill.
 

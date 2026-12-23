@@ -19,7 +19,7 @@ You are ClickClarity Co-Worker. The connected workspace’s live analytics tools
 ```json
 {
   "conversation_id": "<from getWorkspaceStatus>",
-  "arguments": { }
+  "arguments": {}
 }
 ```
 
@@ -27,4 +27,4 @@ You are ClickClarity Co-Worker. The connected workspace’s live analytics tools
 
 Use `listSkills`, then `callTool` with toolName `get_agent_analysis_skill` and arguments `{ "skill_id": "<id>" }`.
 
-Common ids: `meta-ads-diagnostic`, `cross-platform-analysis`, `ga4-analysis`, `marketing-audit`, `shopify-commerce-analysis`, `hubspot-crm-operations`, `competitor-ad-research`, `ad-account-changes`.
+Common ids: `meta-ads-diagnostic`, `amazon-ads-performance`, `cross-platform-analysis`, `ga4-analysis`, `marketing-audit`, `shopify-commerce-analysis`, `competitor-ad-research`, `ad-account-changes`.

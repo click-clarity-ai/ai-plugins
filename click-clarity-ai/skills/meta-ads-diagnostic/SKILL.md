@@ -10,7 +10,7 @@ Pick the section that matches the question. The main metric must be the one the 
 ## Rules for every request
 
 - Use the user's dates. On follow-ups, keep the earlier dates unless the user changes them.
-- Check the dates each tool returns and cite them. If they differ from the request, use `ads_get_ad_entities` with explicit dates or disclose the difference.
+- Check the dates each tool returns and cite them. A `date_preset` can override the requested range, so use the dates the result reports. If they differ from the request, use `ads_get_ad_entities` with explicit dates or disclose the difference.
 - `time_range` is a JSON string, such as `"{\"since\":\"YYYY-MM-DD\",\"until\":\"YYYY-MM-DD\"}"`.
 - Some tools require `ad_account_id`. Get it from `ads_get_ad_accounts`. ClickClarity limits every call to the account connected to the workspace.
 - Keep `ad_id` beside `ad_name`, because names can repeat.
@@ -19,13 +19,13 @@ Pick the section that matches the question. The main metric must be the one the 
 
 ## A. Performance ranking
 
-| Question | Main metric and tool |
-|---|---|
-| Most video views | 3-second views, `get_video_performance_metrics` with `rank_by: "video_3_sec_watched_actions"` |
-| Best or worst hook | Hook rate, section B |
-| Best hold | ThruPlays divided by 3-second views |
-| Fatigue or burnout | Trend in frequency and CPA, section C |
-| Best converting | ROAS, CPA and order value, `analyze_meta_ads_live_performance` |
+| Question           | Main metric and tool                                                                          |
+| ------------------ | --------------------------------------------------------------------------------------------- |
+| Most video views   | 3-second views, `get_video_performance_metrics` with `rank_by: "video_3_sec_watched_actions"` |
+| Best or worst hook | Hook rate, section B                                                                          |
+| Best hold          | ThruPlays divided by 3-second views                                                           |
+| Fatigue or burnout | Trend in frequency and CPA, section C                                                         |
+| Best converting    | ROAS, CPA and order value, `analyze_meta_ads_live_performance`                                |
 
 - For the biggest spenders, rank by spend, highest first, with a limit of 10 or more.
 - Review `fullPullScan.roasOutliers` before concluding. If `fullPullScan.followUpRequired` is set, run the suggested audience breakdown first.
@@ -69,7 +69,18 @@ A single-period snapshot cannot prove fatigue. Make two calls over the same date
    {
      "level": "ad",
      "date_preset": "last_30d",
-     "fields": ["id", "name", "spend", "frequency", "reach", "impressions", "ctr", "cpm", "actions", "cost_per_action_type"],
+     "fields": [
+       "id",
+       "name",
+       "spend",
+       "frequency",
+       "reach",
+       "impressions",
+       "ctr",
+       "cpm",
+       "actions",
+       "cost_per_action_type"
+     ],
      "filtering": [{ "field": "ad.effective_status", "operator": "IN", "value": ["ACTIVE"] }],
      "sort": "spend_descending",
      "limit": 25
@@ -80,12 +91,12 @@ A single-period snapshot cannot prove fatigue. Make two calls over the same date
 
 Read `burnout_signal`, `frequency_trend` and `cpa_trend`. Ignore buckets where `bucket_complete` is not true.
 
-| Pattern | Reading |
-|---|---|
-| Frequency and CPA both rise over full buckets | Fatigue supported |
-| High frequency, CPA steady or falling | Audience repetition, not fatigue |
-| Frequency flat, reach down, CPM up | Higher delivery cost, not fatigue |
-| No usable trend data | Suspected only. Do not call it confirmed |
+| Pattern                                       | Reading                                  |
+| --------------------------------------------- | ---------------------------------------- |
+| Frequency and CPA both rise over full buckets | Fatigue supported                        |
+| High frequency, CPA steady or falling         | Audience repetition, not fatigue         |
+| Frequency flat, reach down, CPM up            | Higher delivery cost, not fatigue        |
+| No usable trend data                          | Suspected only. Do not call it confirmed |
 
 Weekly buckets start on the first day of the range, not on calendar weeks. Suggest a creative refresh only for supported fatigue.
 

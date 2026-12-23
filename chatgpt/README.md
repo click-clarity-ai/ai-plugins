@@ -7,6 +7,8 @@ Public **plugin directory** package (MCP + skills) plus older Custom GPT helpers
 Folder: [`click-clarity-ai/`](./click-clarity-ai/)  
 ZIP: [`click-clarity-ai.zip`](./click-clarity-ai.zip) (regenerate after edits)
 
+Bundled skills are self-contained copies of [`../click-clarity-ai/skills/`](../click-clarity-ai/skills/). Edit the Claude skills, copy them into `click-clarity-ai/skills/`, then regenerate the ZIP.
+
 ```text
 click-clarity-ai/
 ├── plugin.json          # name/version + OpenAI listing (extensions.com.openai)
@@ -42,10 +44,10 @@ Compress-Archive -Path .\click-clarity-ai\* -DestinationPath .\click-clarity-ai.
 
 ## Custom GPT helpers (legacy)
 
-| File | Use |
-|------|-----|
-| `instructions.md` | Paste into Custom GPT **Instructions** |
-| `openapi.example.json` | Shape reference — prefer live `{API}/plugin/openapi.json` |
-| `shared-instructions.md` | Shared Co-Worker rules |
+| File                     | Use                                                       |
+| ------------------------ | --------------------------------------------------------- |
+| `instructions.md`        | Paste into Custom GPT **Instructions**                    |
+| `openapi.example.json`   | Shape reference — prefer live `{API}/plugin/openapi.json` |
+| `shared-instructions.md` | Shared Co-Worker rules                                    |
 
 Setup: feature toggle `ai_assistant_plugins`; API base `https://clickclarity.ai/api`.

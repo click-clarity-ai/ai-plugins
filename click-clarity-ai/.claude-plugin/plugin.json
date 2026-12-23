@@ -1,8 +1,8 @@
 {
   "name": "click-clarity-ai",
   "displayName": "Click Clarity AI",
-  "version": "1.1.0",
-  "description": "Connect Claude to your ClickClarity workspace over OAuth. Analyze live Meta Ads, Google Ads, GA4, Shopify, and Change Intelligence data for your connected accounts. Cannot edit your ad, analytics, or store accounts.",
+  "version": "1.2.0",
+  "description": "Connect Claude to your ClickClarity workspace over OAuth. Analyze live Meta Ads, Google Ads, Amazon Ads, GA4, Shopify, and Change Intelligence data for your connected accounts. Cannot edit your ad, analytics, or store accounts.",
   "author": {
     "name": "Click Clarity AI",
     "email": "support@clickclarity.ai",
@@ -11,14 +11,7 @@
   "homepage": "https://clickclarity.ai",
   "repository": "https://github.com/click-clarity-ai/ai-plugins",
   "license": "Proprietary",
-  "keywords": [
-    "analytics",
-    "meta-ads",
-    "google-ads",
-    "ga4",
-    "marketing",
-    "shopify"
-  ],
+  "keywords": ["analytics", "meta-ads", "google-ads", "amazon-ads", "ga4", "marketing", "shopify"],
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://clickclarity.ai/privacy",
   "termsOfServiceUrl": "https://clickclarity.ai/terms",

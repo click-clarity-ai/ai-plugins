@@ -38,8 +38,8 @@ Rank the drivers by contribution. Separate confirmed findings from possible expl
 
 ## Shopify versus ad platforms
 
-1. Pull Shopify net sales, then spend and attributed revenue from each platform for the same dates.
-2. Compare each platform with Shopify separately. Never add Meta and Google attributed revenue and call it store revenue, because both can claim the same order.
+1. Pull Shopify net sales, then spend and attributed revenue from each platform for the same dates. For Amazon Ads, use `amazon_ads_get_campaign_performance`.
+2. Compare each platform with Shopify separately. Never add Meta, Google and Amazon attributed revenue and call it store revenue, because more than one platform can claim the same order.
 3. If useful, calculate MER = Shopify net sales / total ad spend.
 4. Explain gaps with possible causes such as attribution windows, view-through credit, refunds, timezones, consent loss or modeled conversions. Confirm one only if the data shows it.
 
