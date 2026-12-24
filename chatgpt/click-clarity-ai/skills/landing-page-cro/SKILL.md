@@ -16,6 +16,7 @@ description: Reviews a landing page for conversion rate optimization from a live
 
 ## Rules
 
+- Review the URL the user named. Workspace memory must not replace that website.
 - Tie every finding to rendered text, a screenshot or an audit result. Mark anything you could not see as not assessed.
 - Call only one `render_page` or `audit_landing_page` at a time. A timeout usually means a second render started before the first finished.
 - If a tool returns an error, report it. Do not invent findings.
